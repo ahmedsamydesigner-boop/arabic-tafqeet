@@ -39,7 +39,7 @@ Tafqeet.words(99, { currency: 'دولار أمريكي', fraction: 'سنت', for
 
 ## How it was tested
 
-`node --test test/tafqeet.test.js` — 8 test groups covering units, teens, tens, hundreds, thousands/millions/billions, currency agreement, fractions, input cleaning, options and the size limit. The UI was driven in Chromium: live conversion, currency switching, custom currency, wrapper toggle and the copy button.
+`node --test test/tafqeet.test.js` — 8 test groups covering units, teens, tens, hundreds, thousands/millions/billions, currency agreement, fractions, input cleaning, options and the size limit. The UI was driven in Chromium (6 checks): live conversion, currency switching, custom currency, wrapper toggle and the copy button.
 
 ## Publishing checklist
 
