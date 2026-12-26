@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تفقيط — تحويل الأرقام إلى كلمات عربية</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topRow">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">١٢٣</span>
+        <div>
+          <h1>تفقيط</h1>
+          <p class="tag">حوّل الأرقام إلى كلمات عربية صحيحة للفواتير والعقود</p>
+        </div>
+      </div>
+      <a class="ghost" href="#how" title="كيف يعمل">كيف يعمل</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card inputCard">
+      <label class="lbl" for="amount">المبلغ بالأرقام</label>
+      <div class="amountRow">
+        <input id="amount" type="text" inputmode="decimal" dir="ltr" autocomplete="off" spellcheck="false" placeholder="1250.50" value="1250.50">
+        <select id="currency" aria-label="العملة">
+          <option value="egp" selected>جنيه مصري</option>
+          <option value="usd">دولار أمريكي</option>
+          <option value="sar">ريال سعودي</option>
+          <option value="aed">درهم إماراتي</option>
+          <option value="eur">يورو</option>
+          <option value="kwd">دينار كويتي</option>
+          <option value="custom">عملة أخرى…</option>
+        </select>
+      </div>
+      <div id="customWrap" class="customWrap" hidden>
+        <input id="customCurrency" type="text" placeholder="اسم العملة كما يظهر في الفاتورة" value="جنيه مصري">
+        <input id="customFraction" type="text" placeholder="اسم الكسر (قرش)" value="قرش">
+      </div>
+
+      <div class="options">
+        <label class="opt">
+          <span>خانات الكسر</span>
+          <select id="fractionDigits">
+            <option value="0">بدون كسور</option>
+            <option value="2" selected>قرشان/سنتان (2)</option>
+            <option value="3">ثلاث خانات (3)</option>
+          </select>
+        </label>
+        <label class="check">
+          <input id="classical" type="checkbox" checked>
+          <span>مطابقة نحوية للعملة (جنيهان، ثلاثة جنيهات…)</span>
+        </label>
+        <label class="check">
+          <input id="wrapper" type="checkbox" checked>
+          <span>صيغة الفاتورة: «فقط … لا غير»</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="result" aria-live="polite">
+      <div class="resultHead">
+        <span class="lbl">المبلغ كتابةً</span>
+        <button id="copyBtn" class="primary" type="button">نسخ</button>
+      </div>
+      <p id="result" class="out"></p>
+      <p id="error" class="error" hidden></p>
+    </section>
+
+    <section class="examples">
+      <span class="lbl">أمثلة سريعة</span>
+      <div class="chips">
+        <button class="chip" type="button" data-amount="1250.50">1,250.50</button>
+        <button class="chip" type="button" data-amount="23450">23,450</button>
+        <button class="chip" type="button" data-amount="1000000">1,000,000</button>
+        <button class="chip" type="button" data-amount="0.75">0.75</button>
+        <button class="chip" type="button" data-amount="115000">115,000</button>
+      </div>
+    </section>
+
+    <section id="how" class="how">
+      <h2>كيف يعمل</h2>
+      <ul>
+        <li>يكتب المبلغ بالكلمات العربية مع مراعاة قواعد العدد (المثنى، جمع ٣–١٠، المفرد المنصوب من ١١–٩٩).</li>
+        <li>يقبل الأرقام العربية (١٢٣) والفواصل (1,234.50) والإشارة السالبة.</li>
+        <li>العملة والكسر قابلان للتغيير: جنيه/قرش هي الافتراضية، ويمكن كتابة أي عملة أخرى.</li>
+        <li>كل شيء يعمل داخل المتصفح بدون إرسال أي بيانات، وبدون أي مكتبات خارجية.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot wrap">صُنع للفواتير والعقود المصرية — بدون سيرفر، بدون تتبع.</footer>
+
+  <script src="tafqeet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
